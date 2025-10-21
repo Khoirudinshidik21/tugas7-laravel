@@ -1,10 +1,38 @@
 <?php
 
+use App\Http\Controllers\AuthController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\GenreController; // Pastikan import controller
+
+
+Route::post('register', [AuthController::class, 'register']);
+Route::post('login', [AuthController::class, 'login']);
+
+
+
+Route::apiResource('books', BookController::class)->only(['index', 'show']);
+
+// Endpoint yang butuh Auth (misal POST books)
+Route::middleware(['auth:api'])->group(function() {
+    Route::middleware(['role:admin'])->group(function(){
+        Route::apiResource('books', BookController::class)->only(['store', 'update', 'destroy']);
+
+    });
+
+    
+    
+});
+
+
+
+
+
+Route::apiResource('genres', GenreController::class);
+Route::apiResource('authors', AuthorController::class);
+
 
 // Route API untuk Book
 Route::get('/books', [BookController::class, 'index']);

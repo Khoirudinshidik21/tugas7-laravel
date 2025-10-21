@@ -3,18 +3,19 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
-use Illuminate\Support\Facades\DB;
+use App\Models\Genre;
 
 class GenreSeeder extends Seeder
 {
     public function run(): void
     {
-        DB::table('genres')->insert([
-            ['name' => 'Novel'],
-            ['name' => 'Komik'],
-            ['name' => 'Pelajaran'],
-            ['name' => 'Biografi'],
-            ['name' => 'Teknologi'],
+        Genre::create([
+            'name' => 'Action',
+            'description' => 'Genre yang menekankan pada adegan aksi, pertempuran, dan kecepatan.'
+        ]);
+        Genre::create([
+            'name' => 'Drama',
+            'description' => 'Genre yang fokus pada emosi dan konflik karakter.'
         ]);
     }
 }

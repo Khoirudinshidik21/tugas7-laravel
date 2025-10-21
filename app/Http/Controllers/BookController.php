@@ -3,13 +3,19 @@
 namespace App\Http\Controllers;
 
 use App\Models\Book;
+use Illuminate\Http\Request;
 
 class BookController extends Controller
 {
+    // Menampilkan semua buku dengan struktur JSON custom
     public function index()
     {
         $books = Book::with('author')->get();
-        // Ubah dari return view menjadi response JSON
-        return response()->json($books);
+
+        return response()->json([
+            'success' => true,
+            'message' => 'Successfully fetched books',
+            'data' => $books
+        ]);
     }
 }

@@ -1,5 +1,7 @@
 <?php
 
+use NunoMaduro\Collision\Provider;
+
 return [
 
     /*
@@ -40,6 +42,11 @@ return [
             'driver' => 'session',
             'provider' => 'users',
         ],
+        'api' =>[
+            'driver'=>'jwt',
+            'provider' => 'users'
+
+        ]
     ],
 
     /*
