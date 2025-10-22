@@ -6,7 +6,7 @@ use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\BookController;
 use App\Http\Controllers\AuthorController;
 use App\Http\Controllers\GenreController; // Pastikan import controller
-
+use App\Http\Controllers\TransactionController;
 
 Route::post('register', [AuthController::class, 'register']);
 Route::post('login', [AuthController::class, 'login']);
@@ -15,11 +15,13 @@ Route::post('login', [AuthController::class, 'login']);
 
 Route::apiResource('books', BookController::class)->only(['index', 'show']);
 
+
 // Endpoint yang butuh Auth (misal POST books)
 Route::middleware(['auth:api'])->group(function() {
+    Route::apiResource('transaction', TransactionController::class)->only(['index', 'store', 'show']);
     Route::middleware(['role:admin'])->group(function(){
         Route::apiResource('books', BookController::class)->only(['store', 'update', 'destroy']);
-
+        Route::apiResource('transaction', TransactionController::class)->only(['destroy', 'update']);
     });
 
     

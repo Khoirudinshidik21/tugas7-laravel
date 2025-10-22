@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\User;
 use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
@@ -12,9 +11,9 @@ class DatabaseSeeder extends Seeder
         $this->call([
             GenreSeeder::class,
             AuthorSeeder::class,
-            BookSeeder::class,
+            \Database\Seeders\BookSeeder::class, // <--- bisa full path sebagai solusi cache
             UserSeeder::class,
+            TransactionSeeder::class,
         ]);
     }
-    
 }
